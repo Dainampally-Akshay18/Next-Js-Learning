@@ -1,30 +1,28 @@
-"use client";
 import Image from "next/image";
+import  fs from "fs/promises"
+import SubmitAction from "@/actions/form"
 export default function Home() {
-  const handleclick = async()=>{
-    let data = {
-      name:"Harry",
-      role : "Coder"
-    }
-    let a = await fetch("/api/add",{
-      method:"POST",
-      headers:{
-        "Content-Type":"application/json"
-      },
-      body:JSON.stringify(data)
-    }
-    )
-    let res= await a.json();
-    
-    console.log(res)
-  }
+
 
   return (
     <>
-    <div>
-      <h1 className="text-2xl font-bold">Next Js API Rouutes demo </h1>
+    <div className="flex flex-col items-center justify-center min-h-screen py-2 border border-b-black bg-blue-200">
+    <div className="flex flex-col items-center justify-center  py-2 border border-b-black bg-yellow-400 h-36  w-84">
+      <form action={SubmitAction}>
+        <div className="gap-4"><label htmlFor="name">Name :   </label>
+          <input type="text" name="name" id="name" className=" gap-4 text-black border border-black" />
+        </div>
+        <div className="gap-4" > <label htmlFor="add">Address :  </label>
+          <input type="text" name="add" id="add" className="gap-4 text-black border border-black " />
+        </div>
+        <div className="gap-4">
+          <button className="bg-blue-400 text-l gap-4 border border-black justify-center">Submit</button>
+        </div>
+      </form>
     </div>
-    <button className="bg-blue-500 text-center text-white p-2 rounded h-12 w-24" onClick={handleclick}>click me</button>
+
+    </div>
+    
     </>
   );
 }
