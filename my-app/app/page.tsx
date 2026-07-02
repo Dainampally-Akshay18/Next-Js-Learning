@@ -1,24 +1,16 @@
-// "use client"
 import Image from "next/image";
-// import { useState, useEffect } from "react";
 
-import fs from "fs/promises"
 export default function Home() {
-  console.log("Hey i am harry")
 
-  let e=fs.readFile(".gitignore")
-  e.then((e)=>{console.log(e.toString())})
-  // const [Count, setCount] = useState(0)
-  // const onclick=()=>{
-  //   setCount(Count+1)
-  // }
   return (
     <>
-    <div>
-      <h1>I am component </h1>
-        {/* {Count}</h1> */}
-      {/* <button onClick={()=>{onclick()}}>Click me</button> */}
-    </div>
+    <h1>I am Home</h1>
+    {/* <img src="https://tse2.mm.bing.net/th/id/OIP.WGNVoNvCplseTrYKgXgyhAHaEK?pid=Api&P=0&h=180" alt="image" width={500} height={500} />
+    
+  */}
+
+  <Image src="https://images.unsplash.com/photo-1524591431555-cc7876d14adf?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NHx8c2xpZGVyfGVufDB8fDB8fHww" alt="image" width={500} height={500} />
+
     </>
   );
 }

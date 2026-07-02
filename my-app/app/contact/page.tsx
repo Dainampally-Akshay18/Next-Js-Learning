@@ -1,13 +1,20 @@
 import React from 'react'
-import Navbar from '../component/Navbar'
+import Script from 'next/script'
 
 const page = () => {
   return (
     <div>
-        <Navbar/>
+        <Script>
+            alert("Welcome to contact page")
+        </Script>
       <h1>This is contact page</h1>
     </div>
   )
 }
 
 export default page
+
+export const metadata= {
+  title: "Contact Facebook",
+  description: "This is facebook we can connect with word",
+};
